@@ -1,84 +1,114 @@
 import { useEffect, useState } from "react";
 import { FaGithub } from "react-icons/fa";
 import { SOCIALS } from "../Data/siteData";
+import { GITHUB_USERNAME, LANG_COLORS, REPO_COPY, SKIP_REPOS } from "../Data/github";
+import snapshot from "../Data/githubSnapshot.json";
 
-const USERNAME = "rahulrp17";
+const USERNAME = GITHUB_USERNAME;
 const PROFILE_URL = SOCIALS.github;
 const API = "https://api.github.com";
 
-/* Repos that are not worth showing in the "recent" grid (profile README, etc.) */
-const SKIP = new Set(["rahulrp17", "Rahul"]);
-
-const REPO_COPY = {
-  "Rahul-Portfolio": "Animated portfolio built with React, Vite, Tailwind CSS and Framer Motion.",
-  "Food-Delivery": "Responsive food delivery experience with a clean ordering flow and a modern UI.",
-  AureliaStay: "Hotel booking platform with customer dashboard, admin tools and secure auth.",
-  Authify: "Authentication system with secure signup, login and session handling.",
-  "Weather-App": "Real-time weather app with location search and a clean, responsive layout.",
-  Todo_Applicaton: "Task manager with add, edit, filter and delete flows in vanilla JavaScript.",
-  Todo_Application: "Task manager with add, edit, filter and delete flows in vanilla JavaScript.",
-  GenZRides: "Vehicle rental landing experience with a bold, responsive layout.",
-  CraftAI: "E-commerce platform for artisans with AI recommendations and WhatsApp ordering.",
-  "ThreeJs-Portfolio": "3D portfolio experiment built with Three.js.",
-  "User-Management": "CRUD user management app with a Node, Express and MongoDB backend.",
-};
-
-const LANG_COLORS = {
-  JavaScript: "#f1e05a",
-  TypeScript: "#3178c6",
-  HTML: "#e34c26",
-  CSS: "#8b5cf6",
-  Java: "#b07219",
-  Python: "#3572a5",
-  SCSS: "#c6538c",
-  Shell: "#89e051",
-};
-
-const FALLBACK = {
-  stats: { repos: 13, commits: 448, languages: 4, since: 2025, lastPush: "Nov 2026" },
-  repos: [
-    {
-      name: "Rahul-Portfolio",
-      description: REPO_COPY["Rahul-Portfolio"],
-      language: "JavaScript",
-      updated: "Nov 22, 2026",
-      url: `${PROFILE_URL}/Rahul-Portfolio`,
-    },
-    {
-      name: "Food-Delivery",
-      description: REPO_COPY["Food-Delivery"],
-      language: "JavaScript",
-      updated: "Nov 18, 2026",
-      url: `${PROFILE_URL}/Food-Delivery`,
-    },
-    {
-      name: "Todo_Applicaton",
-      description: REPO_COPY.Todo_Applicaton,
-      language: "CSS",
-      updated: "Oct 31, 2026",
-      url: `${PROFILE_URL}/Todo_Applicaton`,
-    },
-    {
-      name: "Weather-App",
-      description: REPO_COPY["Weather-App"],
-      language: "JavaScript",
-      updated: "Oct 31, 2026",
-      url: `${PROFILE_URL}/Weather-App`,
-    },
-  ],
-};
+/* Cache successful live responses so reloads don't burn the public API quota. */
+const CACHE_KEY = "rahul-github-live-v2";
+const CACHE_TTL = 15 * 60 * 1000;
 
 const formatDate = (iso) => {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 };
 
 const monthYear = (iso) => {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+  return date.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 };
+
+/* Turn raw GitHub API payloads into the shape the section renders. */
+function buildView(profile, repos, commitTotal) {
+  const owned = repos.filter((repo) => !repo.fork);
+  const languages = new Set(owned.map((repo) => repo.language).filter(Boolean));
+  const sorted = [...owned].sort(
+    (a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0)
+  );
+  const recent = sorted.filter((repo) => !SKIP_REPOS.includes(repo.name)).slice(0, 4);
+
+  if (!recent.length) return null;
+
+  return {
+    updatedAt: new Date().toISOString(),
+    stats: {
+      repos: profile.public_repos ?? owned.length,
+      commits: commitTotal ?? snapshot.stats.commits,
+      languages: languages.size || snapshot.stats.languages,
+      since: new Date(profile.created_at || Date.now()).getUTCFullYear(),
+      lastPush: sorted[0]?.pushed_at
+        ? monthYear(sorted[0].pushed_at)
+        : snapshot.stats.lastPush,
+    },
+    repos: recent.map((repo) => ({
+      name: repo.name,
+      description:
+        REPO_COPY[repo.name] ||
+        repo.description ||
+        "A public repository from my GitHub profile.",
+      language: repo.language || "Code",
+      updated: formatDate(repo.pushed_at),
+      url: repo.html_url,
+    })),
+  };
+}
+
+function readCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed?.data?.stats || !Array.isArray(parsed.data.repos)) return null;
+    if (Date.now() - Number(parsed.at) > CACHE_TTL) return null;
+    return parsed.data;
+  } catch {
+    return null;
+  }
+}
+
+/* Share one in-flight request (React StrictMode mounts effects twice in dev). */
+let liveRequest = null;
+
+function fetchLive() {
+  if (liveRequest) return liveRequest;
+
+  const getJson = (url, init) =>
+    fetch(url, init)
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
+
+  liveRequest = Promise.all([
+    getJson(`${API}/users/${USERNAME}`),
+    getJson(`${API}/users/${USERNAME}/repos?per_page=100&sort=pushed`),
+    getJson(`${API}/search/commits?q=author:${USERNAME}&per_page=1`, {
+      headers: { Accept: "application/vnd.github+json" },
+    }),
+  ])
+    .then(([profile, repos, commitSearch]) => {
+      if (!profile || !Array.isArray(repos)) {
+        liveRequest = null;
+        return null;
+      }
+      return { profile, repos, commits: commitSearch?.total_count };
+    })
+    .catch(() => {
+      liveRequest = null;
+      return null;
+    });
+
+  return liveRequest;
+}
 
 function Icon({ children, className = "" }) {
   return (
@@ -128,75 +158,50 @@ const STAT_ICONS = {
 };
 
 export default function GitHub() {
-  const [live, setLive] = useState(null);
+  /* Start from cached live data or the build-time snapshot, so real data is always on screen. */
+  const [{ data, status }, setState] = useState(() => {
+    const cached = readCache();
+    return cached
+      ? { data: cached, status: "live" }
+      : { data: snapshot, status: "snapshot" };
+  });
 
   useEffect(() => {
+    /* Fresh cached data is already on screen — don't spend API quota. */
+    if (readCache()) return undefined;
+
     let cancelled = false;
-    const controller = new AbortController();
 
-    async function load() {
+    fetchLive().then((payload) => {
+      if (!payload || cancelled) return;
+
+      const next = buildView(payload.profile, payload.repos, payload.commits);
+      if (!next) return;
+
+      setState({ data: next, status: "live" });
       try {
-        const getJson = (url, init) =>
-          fetch(url, { ...init, signal: controller.signal })
-            .then((response) => (response.ok ? response.json() : null))
-            .catch(() => null);
-
-        const [profile, repos, commitSearch] = await Promise.all([
-          getJson(`${API}/users/${USERNAME}`),
-          getJson(`${API}/users/${USERNAME}/repos?per_page=100&sort=pushed`),
-          getJson(`${API}/search/commits?q=author:${USERNAME}&per_page=1`, {
-            headers: { Accept: "application/vnd.github+json" },
-          }),
-        ]);
-
-        if (cancelled || !profile || !Array.isArray(repos)) return;
-
-        const owned = repos.filter((repo) => !repo.fork);
-        const languages = new Set(owned.map((repo) => repo.language).filter(Boolean));
-        const sorted = [...owned].sort(
-          (a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0)
-        );
-        const recent = sorted.filter((repo) => !SKIP.has(repo.name)).slice(0, 4);
-
-        setLive({
-          stats: {
-            repos: profile.public_repos ?? owned.length,
-            commits: commitSearch?.total_count ?? FALLBACK.stats.commits,
-            languages: languages.size || FALLBACK.stats.languages,
-            since: new Date(profile.created_at || Date.now()).getFullYear(),
-            lastPush: sorted[0]?.pushed_at
-              ? monthYear(sorted[0].pushed_at)
-              : FALLBACK.stats.lastPush,
-          },
-          repos: recent.map((repo) => ({
-            name: repo.name,
-            description:
-              REPO_COPY[repo.name] ||
-              repo.description ||
-              "A public repository from my GitHub profile.",
-            language: repo.language || "Code",
-            updated: formatDate(repo.pushed_at),
-            url: repo.html_url,
-          })),
-        });
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data: next }));
       } catch {
-        // Offline or rate limited — the curated fallback stays on screen.
+        // Storage may be blocked (private mode); live data still renders.
       }
-    }
+    });
 
-    load();
     return () => {
       cancelled = true;
-      controller.abort();
     };
   }, []);
 
-  const stats = live?.stats ?? FALLBACK.stats;
-  const repos = live?.repos?.length ? live.repos : FALLBACK.repos;
+  const stats = data.stats;
+  const repos = data.repos;
+  const isLive = status === "live";
 
   const statCards = [
     { key: "repos", label: "Public repositories", value: String(stats.repos) },
-    { key: "commits", label: "Total commits", value: String(stats.commits) },
+    {
+      key: "commits",
+      label: "Total commits",
+      value: stats.commits == null ? "—" : Number(stats.commits).toLocaleString("en-US"),
+    },
     {
       key: "languages",
       label: "Primary languages",
@@ -241,12 +246,21 @@ export default function GitHub() {
         </div>
 
         <div className="reveal mt-8 flex flex-wrap items-center justify-between gap-3 sm:mt-10">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.2em] text-white/45">
+          <span
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.2em] text-white/45"
+            title={`GitHub data synced ${formatDate(data.updatedAt)}`}
+          >
             <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-flame opacity-75" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-flame" />
+              {isLive && (
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-flame opacity-75" />
+              )}
+              <span
+                className={`relative inline-flex h-1.5 w-1.5 rounded-full ${
+                  isLive ? "bg-flame" : "bg-white/40"
+                }`}
+              />
             </span>
-            Live from GitHub
+            {isLive ? "Live from GitHub" : `Synced · ${formatDate(data.updatedAt)}`}
           </span>
           <a
             href={PROFILE_URL}

@@ -11,6 +11,17 @@ Currently, two official plugins are available:
 
 The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
+## GitHub section data
+
+The "Building in public" section is backed by a real GitHub snapshot, so it keeps
+showing genuine data even when the public API is rate-limited or blocked.
+
+- `npm run github:sync` refreshes `src/Data/githubSnapshot.json`.
+- `npm run build` runs that sync automatically before bundling.
+- Add `GITHUB_TOKEN=...` to `.env` (or your host's env vars) to raise GitHub's
+  rate limits during the sync. It is only read at build time and is never
+  included in the browser bundle.
+
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

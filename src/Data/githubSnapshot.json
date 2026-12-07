@@ -1,0 +1,40 @@
+{
+  "updatedAt": "2026-12-07T04:34:54.438Z",
+  "stats": {
+    "repos": 13,
+    "commits": 469,
+    "languages": 4,
+    "since": 2025,
+    "lastPush": "Dec 2026"
+  },
+  "repos": [
+    {
+      "name": "GenZRides",
+      "description": "Vehicle rental landing experience with a bold, responsive layout.",
+      "language": "HTML",
+      "updated": "Dec 5, 2026",
+      "url": "https://github.com/rahulrp17/GenZRides"
+    },
+    {
+      "name": "ThreeJs-Portfolio",
+      "description": "3D portfolio experiment built with Three.js.",
+      "language": "JavaScript",
+      "updated": "Dec 4, 2026",
+      "url": "https://github.com/rahulrp17/ThreeJs-Portfolio"
+    },
+    {
+      "name": "Food-Delivery",
+      "description": "Responsive food delivery experience with a clean ordering flow and a modern UI.",
+      "language": "JavaScript",
+      "updated": "Nov 27, 2026",
+      "url": "https://github.com/rahulrp17/Food-Delivery"
+    },
+    {
+      "name": "Rahul-Portfolio",
+      "description": "Animated portfolio built with React, Vite, Tailwind CSS and Framer Motion.",
+      "language": "JavaScript",
+      "updated": "Nov 23, 2026",
+      "url": "https://github.com/rahulrp17/Rahul-Portfolio"
+    }
+  ]
+}
