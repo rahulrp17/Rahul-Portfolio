@@ -1,5 +1,4 @@
-import { FaDownload, FaEnvelope, FaGithub, FaInstagram, FaLinkedinIn } from "react-icons/fa";
-import { EMAIL, SOCIALS } from "../Data/siteData";
+import HeroPortrait from "./HeroPortrait";
 
 const TOOLS = [
   "React",
@@ -57,13 +56,6 @@ function ToolGroup({ hidden = false }) {
     </div>
   );
 }
-
-const SOCIAL_PROFILES = [
-  { href: SOCIALS.github, label: "GitHub", Icon: FaGithub },
-  { href: SOCIALS.linkedin, label: "LinkedIn", Icon: FaLinkedinIn },
-  { href: SOCIALS.instagram, label: "Instagram", Icon: FaInstagram },
-  { href: `mailto:${EMAIL}`, label: "Email", Icon: FaEnvelope },
-];
 
 export default function Hero({ onBookNow }) {
   return (
@@ -157,73 +149,7 @@ export default function Hero({ onBookNow }) {
             </p>
           </div>
 
-          <div className="hero-visual relative order-1 lg:order-2 lg:mx-auto lg:w-full lg:max-w-[348px]">
-            <div className="hero-visual-glow" aria-hidden="true" />
-
-            <div className="glow-card relative flex h-full flex-col rounded-[30px] border border-white/12 bg-[#100907]/60 p-2 shadow-[0_34px_100px_rgba(0,0,0,0.5)] backdrop-blur-sm">
-              <div className="relative min-h-0 flex-1 overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.02] lg:min-h-[auto] lg:flex-none">
-                <img
-                  src="/preview.jpg"
-                  width="450"
-                  height="600"
-                  alt="Portrait of Rahul"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="h-full w-full object-cover object-top lg:aspect-[4.1/5]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0706]/70 via-transparent to-transparent" />
-              </div>
-
-              <div className="px-3 pb-4 pt-3.5 text-center sm:px-4 sm:pb-5 sm:pt-4">
-                <span className="mx-auto inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-flame/30 bg-black/25 px-2.5 py-1 text-[6.5px] font-bold uppercase tracking-[0.14em] text-white/80 sm:gap-2 sm:px-3 sm:text-[7px]">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-flame opacity-75" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-flame" />
-                  </span>
-                  Available for work
-                </span>
-
-                <h2 className="mt-2.5 font-display text-[1.35rem] uppercase leading-none text-white sm:mt-3 sm:text-[1.65rem]">
-                  Rahul
-                </h2>
-                <p className="mt-2 text-[7px] font-semibold uppercase tracking-[0.22em] text-white/40 sm:text-[8px]">
-                  MERN Stack Developer
-                </p>
-
-                <div className="mt-3 flex flex-wrap justify-center gap-1.5 sm:mt-4">
-                  {SOCIAL_PROFILES.map(({ href, label, Icon }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target={href.startsWith("mailto") ? undefined : "_blank"}
-                      rel={href.startsWith("mailto") ? undefined : "noreferrer"}
-                      aria-label={label}
-                      className="grid h-8 w-8 place-items-center rounded-full border border-white/15 text-white/55 transition-all duration-300 hover:border-white hover:bg-white hover:text-ink"
-                    >
-                      <Icon className="h-3 w-3" aria-hidden="true" />
-                    </a>
-                  ))}
-                </div>
-
-                <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4">
-                  <a
-                    href="/resume.pdf"
-                    download
-                    className="group inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-white/15 px-3 py-2.5 text-[8px] font-bold uppercase tracking-[0.18em] text-white/60 transition-all duration-300 hover:border-white hover:text-white"
-                  >
-                    <FaDownload className="h-2.5 w-2.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-                    CV
-                  </a>
-                  <a
-                    href="#contact"
-                    className="inline-flex cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-flame to-ember px-3 py-2.5 text-[8px] font-bold uppercase tracking-[0.18em] text-white shadow-[0_14px_34px_rgba(253,38,1,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(253,38,1,0.36)]"
-                  >
-                    Contact
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+          <HeroPortrait />
         </div>
       </div>
 

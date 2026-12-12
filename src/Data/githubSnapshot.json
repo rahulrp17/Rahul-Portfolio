@@ -1,13 +1,20 @@
 {
-  "updatedAt": "2026-12-07T04:34:54.438Z",
+  "updatedAt": "2026-12-12T03:54:39.122Z",
   "stats": {
     "repos": 13,
-    "commits": 469,
+    "commits": 472,
     "languages": 4,
     "since": 2025,
     "lastPush": "Dec 2026"
   },
   "repos": [
+    {
+      "name": "Rahul-Portfolio",
+      "description": "Animated portfolio built with React, Vite, Tailwind CSS and Framer Motion.",
+      "language": "JavaScript",
+      "updated": "Dec 7, 2026",
+      "url": "https://github.com/rahulrp17/Rahul-Portfolio"
+    },
     {
       "name": "GenZRides",
       "description": "Vehicle rental landing experience with a bold, responsive layout.",
@@ -28,13 +35,6 @@
       "language": "JavaScript",
       "updated": "Nov 27, 2026",
       "url": "https://github.com/rahulrp17/Food-Delivery"
-    },
-    {
-      "name": "Rahul-Portfolio",
-      "description": "Animated portfolio built with React, Vite, Tailwind CSS and Framer Motion.",
-      "language": "JavaScript",
-      "updated": "Nov 23, 2026",
-      "url": "https://github.com/rahulrp17/Rahul-Portfolio"
     }
   ]
 }

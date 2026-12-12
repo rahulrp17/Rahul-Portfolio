@@ -168,37 +168,7 @@
   animation: rise 0.9s 0.08s both cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-visual {
-  isolation: isolate;
-  animation: rise 1s 0.24s both cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Stacked layout: the portrait card fills the whole first screen */
-@media (max-width: 1023px) {
-  .hero-visual {
-    width: auto;
-    max-width: none;
-    margin-top: 4.75rem;
-    margin-inline: -1.25rem;
-    height: calc(100vh - 4.75rem);
-    height: calc(100svh - 4.75rem);
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  .hero-visual {
-    margin-inline: -2rem;
-  }
-}
-
-/* Phones only: slightly smaller card (inset sides + a touch shorter) */
-@media (max-width: 767px) {
-  .hero-visual {
-    margin-inline: 0;
-    height: calc(100vh - 7rem);
-    height: calc(100svh - 7rem);
-  }
-}
+/* Stacked layout: portrait composition flows naturally on small screens */
 
 .hero-title {
   font-size: clamp(2.65rem, 7.4vw, 6.4rem);
@@ -210,16 +180,6 @@
   .hero-title {
     font-size: clamp(4rem, 6.2vw, 6.4rem);
   }
-}
-
-.hero-visual-glow {
-  position: absolute;
-  inset: 12% -12% -6%;
-  z-index: -1;
-  border-radius: 999px;
-  background: radial-gradient(circle at 50% 35%, rgba(253, 38, 1, 0.34), transparent 68%);
-  filter: blur(46px);
-  pointer-events: none;
 }
 
 .brand-strip {
