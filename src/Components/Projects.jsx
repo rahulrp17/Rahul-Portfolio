@@ -164,7 +164,7 @@ export default function Projects() {
                       if (event.target.closest("a, button")) return;
                       setSelectedProject(project);
                     }}
-                    className={`glow-card project-card group relative cursor-pointer overflow-hidden rounded-[22px] border border-white/10 bg-[linear-gradient(145deg,rgba(255,255,255,0.055),rgba(255,255,255,0.015))] sm:rounded-[26px] ${spanClass}`}
+                    className={`glow-card project-card group relative cursor-pointer overflow-hidden rounded-[2px] border border-white/10 bg-[linear-gradient(145deg,rgba(255,255,255,0.055),rgba(255,255,255,0.015))] sm:rounded-[2px] ${spanClass}`}
                   >
                     <div className="grid h-full grid-cols-1">
                       <div className="relative min-w-0 aspect-[16/10] overflow-hidden bg-ink">

@@ -84,7 +84,7 @@ export default function WhyChooseMe({ onBookNow }) {
             return (
               <article
                 key={reason.title}
-                className="glow-card feature-card reveal min-w-0 rounded-[24px] border border-white/10 bg-white/[0.025] p-6 sm:p-7"
+                className="glow-card feature-card reveal min-w-0 rounded-[2px] border border-white/10 bg-white/[0.025] p-6 sm:p-7"
                 style={{ "--d": `${(index % 3) * 90}ms` }}
               >
                 <div className="flex items-start justify-between gap-4">
