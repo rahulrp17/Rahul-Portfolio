@@ -45,7 +45,7 @@ export default function Navbar() {
       <div className="relative z-50 mx-auto w-full max-w-[1440px] px-4 pt-3 sm:px-6 lg:px-10">
         <nav
           aria-label="Primary navigation"
-          className="flex h-[62px] items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#0b0706]/75 px-4 shadow-[0_18px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:px-5"
+          className="flex h-[62px] items-center justify-between gap-4 rounded-[2px] border border-white/10 bg-[#0b0706]/75 px-4 shadow-[0_18px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:px-5"
         >
           <a href="#top" className="group inline-flex items-center gap-3">
             <img

@@ -119,7 +119,7 @@ export default function BookNowModal({ isOpen, onClose, selectedService }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 24 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative my-auto w-full max-w-3xl overflow-hidden rounded-[28px] border border-white/12 bg-[#0d0705] shadow-[0_50px_140px_rgba(0,0,0,0.6)]"
+            className="relative my-auto w-full max-w-3xl overflow-hidden rounded-[2px] border border-white/12 bg-[#0d0705] shadow-[0_50px_140px_rgba(0,0,0,0.6)]"
           >
             <div
               className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-flame/15 blur-[90px]"
@@ -164,7 +164,7 @@ export default function BookNowModal({ isOpen, onClose, selectedService }) {
                     type="text"
                     value={form.service || "Custom project"}
                     readOnly
-                    className="w-full rounded-xl border border-flame/25 bg-flame/10 px-3.5 py-3 text-xs font-semibold text-flame outline-none"
+                    className="w-full rounded-[2px] border border-flame/25 bg-flame/10 px-3.5 py-3 text-xs font-semibold text-flame outline-none"
                   />
                 </label>
 

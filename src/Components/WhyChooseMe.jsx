@@ -88,7 +88,7 @@ export default function WhyChooseMe({ onBookNow }) {
                 style={{ "--d": `${(index % 3) * 90}ms` }}
               >
                 <div className="flex items-start justify-between gap-4">
-                  <span className="icon-tile grid h-12 w-12 place-items-center rounded-2xl text-white">
+                  <span className="icon-tile grid h-12 w-12 place-items-center rounded-[2px] text-white">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="font-display text-xs tracking-[0.18em] text-white/65">
@@ -106,7 +106,7 @@ export default function WhyChooseMe({ onBookNow }) {
           })}
         </div>
 
-        <div className="reveal mt-10 flex flex-col items-start justify-between gap-5 rounded-[24px] border border-white/10 bg-white/[0.025] p-6 sm:flex-row sm:items-center sm:p-8">
+        <div className="reveal mt-10 flex flex-col items-start justify-between gap-5 rounded-[2px] border border-white/10 bg-white/[0.025] p-6 sm:flex-row sm:items-center sm:p-8">
           <div>
             <p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-flame">
               Sound like your kind of process?

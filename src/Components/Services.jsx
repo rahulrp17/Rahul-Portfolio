@@ -96,11 +96,11 @@ export default function Services({ onBookNow }) {
           {SERVICES.map((service, index) => (
             <article
               key={service.id}
-              className="glow-card feature-card reveal flex min-w-0 flex-col rounded-[26px] border border-white/10 bg-white/[0.03] p-5 sm:p-6 lg:p-8"
+              className="glow-card feature-card reveal flex min-w-0 flex-col rounded-[2px] border border-white/10 bg-white/[0.03] p-5 sm:p-6 lg:p-8"
               style={{ "--d": `${index * 110}ms` }}
             >
               <div className="flex items-start justify-between gap-4">
-                <span className="icon-tile grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-white sm:h-14 sm:w-14">
+                <span className="icon-tile grid h-12 w-12 shrink-0 place-items-center rounded-[2px] text-white sm:h-14 sm:w-14">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"

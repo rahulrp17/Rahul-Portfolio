@@ -58,7 +58,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 28 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative my-auto max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[26px] border border-white/12 bg-[#0d0705] shadow-[0_50px_140px_rgba(0,0,0,0.65)] sm:rounded-[30px]"
+            className="relative my-auto max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[2px] border border-white/12 bg-[#0d0705] shadow-[0_50px_140px_rgba(0,0,0,0.65)] sm:rounded-[2px]"
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink sm:aspect-[16/8]">
               <img
@@ -136,7 +136,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                     {project.features.map((feature) => (
                       <li
                         key={feature}
-                        className="flex items-center gap-2.5 rounded-xl border border-white/8 bg-white/[0.02] px-3.5 py-2.5 text-[13px] text-white/60"
+                        className="flex items-center gap-2.5 rounded-[2px] border border-white/8 bg-white/[0.02] px-3.5 py-2.5 text-[13px] text-white/60"
                       >
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-flame/70" />
                         {feature}

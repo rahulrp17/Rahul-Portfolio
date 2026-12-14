@@ -94,7 +94,7 @@ export default function Projects() {
             description="A few builds that show the range: full-stack products, sharp frontends and the occasional API experiment. Open any card for the full story."
           />
 
-          <div className="reveal mt-10 rounded-[20px] border border-white/10 bg-white/[0.02] p-3 backdrop-blur-sm sm:p-4">
+          <div className="reveal mt-10 rounded-[2px] border border-white/10 bg-white/[0.02] p-3 backdrop-blur-sm sm:p-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
                 {FILTERS.map((item) => {

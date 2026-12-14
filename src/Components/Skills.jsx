@@ -66,12 +66,12 @@ export default function Skills() {
           {SKILLS.map((skill, index) => (
             <div
               key={skill.name}
-              className="glow-card reveal group min-w-0 rounded-2xl border border-white/10 bg-white/[0.025] p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.04] sm:p-5"
+              className="glow-card reveal group min-w-0 rounded-[2px] border border-white/10 bg-white/[0.025] p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.04] sm:p-5"
               style={{ "--d": `${(index % 5) * 60}ms` }}
             >
               <div className="flex items-center justify-between gap-2">
                 <span
-                  className={`grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-xl ${skill.color}`}
+                  className={`grid h-10 w-10 place-items-center rounded-[2px] border border-white/10 bg-white/[0.04] text-xl ${skill.color}`}
                 >
                   {skill.icon}
                 </span>

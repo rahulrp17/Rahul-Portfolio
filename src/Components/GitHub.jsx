@@ -281,11 +281,11 @@ export default function GitHub() {
           {statCards.map((stat, index) => (
             <article
               key={stat.key}
-              className="glow-card feature-card reveal flex min-w-0 flex-col rounded-[22px] border border-white/10 bg-white/[0.03] p-4 sm:rounded-[24px] sm:p-5"
+              className="glow-card feature-card reveal flex min-w-0 flex-col rounded-[2px] border border-white/10 bg-white/[0.03] p-4 sm:rounded-[2px] sm:p-5"
               style={{ "--d": `${index * 80}ms` }}
             >
               <div className="flex items-start justify-between gap-3">
-                <span className="icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white sm:h-10 sm:w-10">
+                <span className="icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-[2px] text-white sm:h-10 sm:w-10">
                   <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]">
                     {STAT_ICONS[stat.key]}
                   </Icon>
@@ -321,7 +321,7 @@ export default function GitHub() {
               href={repo.url}
               target="_blank"
               rel="noreferrer"
-              className="glow-card feature-card reveal group flex min-w-0 flex-col rounded-[22px] border border-white/10 bg-white/[0.03] p-4 transition-colors duration-300 hover:border-flame/40 sm:rounded-[24px] sm:p-5"
+              className="glow-card feature-card reveal group flex min-w-0 flex-col rounded-[2px] border border-white/10 bg-white/[0.03] p-4 transition-colors duration-300 hover:border-flame/40 sm:rounded-[2px] sm:p-5"
               style={{ "--d": `${index * 80}ms` }}
             >
               <div className="flex items-start justify-between gap-3">

@@ -25,7 +25,7 @@ export default function CTA({ onBookNow }) {
       className="relative overflow-hidden border-t border-white/5 bg-[#0b0706] py-20 md:py-28 lg:py-32"
     >
       <div className="relative mx-auto max-w-[1440px] px-5 md:px-8 lg:px-10">
-        <div className="cta-panel reveal rounded-[30px] px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14">
+        <div className="cta-panel reveal rounded-[2px] px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14">
           <div className="relative z-10 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">
             <div>
               <p className="flex items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.3em] text-flame">
@@ -50,7 +50,7 @@ export default function CTA({ onBookNow }) {
               </div>
             </div>
 
-            <div className="glow-card rounded-[24px] border border-white/10 bg-[#0b0706]/55 p-5 backdrop-blur-md sm:p-6">
+            <div className="glow-card rounded-[2px] border border-white/10 bg-[#0b0706]/55 p-5 backdrop-blur-md sm:p-6">
               <div className="flex items-center justify-between gap-4">
                 <span className="inline-flex items-center gap-2 rounded-full border border-flame/25 bg-flame/10 px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.16em] text-flame">
                   <span className="h-1.5 w-1.5 rounded-full bg-flame" />

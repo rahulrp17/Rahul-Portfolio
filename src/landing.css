@@ -336,7 +336,7 @@
 @layer components {
   .form-field {
     width: 100%;
-    border-radius: 0.9rem;
+    border-radius: 2px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     background: rgba(255, 255, 255, 0.03);
     padding: 0.95rem 1rem;

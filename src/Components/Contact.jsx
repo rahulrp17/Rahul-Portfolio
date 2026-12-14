@@ -77,7 +77,7 @@ export default function Contact() {
             <div className="mt-8 space-y-3">
               <a
                 href={`mailto:${EMAIL}`}
-                className="glow-card group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.025] p-4"
+                className="glow-card group flex items-center gap-4 rounded-[2px] border border-white/10 bg-white/[0.025] p-4"
               >
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-flame/10 text-flame">
                   <FaEnvelope className="h-4 w-4" />
@@ -96,7 +96,7 @@ export default function Contact() {
                 href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noreferrer"
-                className="glow-card group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.025] p-4"
+                className="glow-card group flex items-center gap-4 rounded-[2px] border border-white/10 bg-white/[0.025] p-4"
               >
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-flame/10 text-flame">
                   <FaWhatsapp className="h-4 w-4" />
@@ -111,7 +111,7 @@ export default function Contact() {
                 </span>
               </a>
 
-              <div className="glow-card flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.025] p-4">
+              <div className="glow-card flex items-center gap-4 rounded-[2px] border border-white/10 bg-white/[0.025] p-4">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-flame/10 text-flame">
                   <FaMapMarkerAlt className="h-4 w-4" />
                 </span>
@@ -150,7 +150,7 @@ export default function Contact() {
           <form
             ref={form}
             onSubmit={sendEmail}
-            className="glow-card reveal relative overflow-hidden rounded-[28px] border border-white/10 bg-[linear-gradient(155deg,rgba(255,255,255,0.05),rgba(255,255,255,0.015))] p-5 sm:p-7 lg:self-start lg:p-8"
+            className="glow-card reveal relative overflow-hidden rounded-[2px] border border-white/10 bg-[linear-gradient(155deg,rgba(255,255,255,0.05),rgba(255,255,255,0.015))] p-5 sm:p-7 lg:self-start lg:p-8"
             style={{ "--d": "140ms" }}
           >
             <div

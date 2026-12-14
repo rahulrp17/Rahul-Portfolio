@@ -20,8 +20,8 @@ export default function About() {
         <div className="grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20">
           <div className="reveal order-1">
             <div className="relative mx-auto max-w-[460px]">
-              <div className="absolute -inset-4 rounded-[36px] bg-gradient-to-br from-flame/15 via-transparent to-ember/10 blur-2xl" />
-              <div className="glow-card relative overflow-hidden rounded-[30px] border border-white/10 bg-white/[0.03] p-2">
+              <div className="absolute -inset-4 rounded-[2px] bg-gradient-to-br from-flame/15 via-transparent to-ember/10 blur-2xl" />
+              <div className="glow-card relative overflow-hidden rounded-[2px] border border-white/10 bg-white/[0.03] p-2">
                 <img
                   src="/image.png"
                   srcSet="/image.png 480w, /image.png 960w"
@@ -31,12 +31,12 @@ export default function About() {
                   alt="Rahul working as a designer and developer"
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[3.5/5] w-full rounded-[23px] object-cover object-center"
+                  className="aspect-[3.5/5] w-full rounded-[2px] object-cover object-center"
                 />
-                <div className="pointer-events-none absolute inset-2 rounded-[23px] ring-1 ring-inset ring-white/10" />
+                <div className="pointer-events-none absolute inset-2 rounded-[2px] ring-1 ring-inset ring-white/10" />
               </div>
 
-              <div className="absolute -bottom-5 left-4 rounded-2xl border border-white/10 bg-[#100907]/95 px-4 py-3 shadow-2xl backdrop-blur-md sm:left-6">
+              <div className="absolute -bottom-5 left-4 rounded-[2px] border border-white/10 bg-[#100907]/95 px-4 py-3 shadow-2xl backdrop-blur-md sm:left-6">
                 <p className="font-display text-2xl leading-none text-white">09</p>
                 <p className="mt-1.5 text-[8px] font-semibold uppercase tracking-[0.18em] text-white/40">
                   Projects shipped
@@ -76,7 +76,7 @@ export default function About() {
               {FACTS.map((fact) => (
                 <div
                   key={fact.label}
-                  className="glow-card rounded-2xl border border-white/10 bg-white/[0.025] p-4"
+                  className="glow-card rounded-[2px] border border-white/10 bg-white/[0.025] p-4"
                 >
                   <dt className="text-[8px] font-semibold uppercase tracking-[0.16em] text-white/35">
                     {fact.label}

@@ -84,7 +84,7 @@ export default function Testimonials() {
           {TESTIMONIALS.map((testimonial, index) => (
             <figure
               key={testimonial.name}
-              className={`glow-card reveal flex h-full flex-col rounded-[26px] p-7 md:p-8 ${
+              className={`glow-card reveal flex h-full flex-col rounded-[2px] p-7 md:p-8 ${
                 testimonial.light
                   ? "border border-transparent bg-[#fff7f2] text-[#1b0b05] hover:border-[#1b0b05]/15 lg:-mt-6 lg:mb-6"
                   : "border border-white/10 bg-white/[0.03] hover:border-white/25"

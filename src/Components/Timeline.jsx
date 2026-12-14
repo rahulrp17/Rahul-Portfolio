@@ -177,7 +177,7 @@ export default function Timeline() {
                         />
 
                         <article
-                          className="glow-card feature-card reveal group h-full rounded-[22px] border border-white/10 bg-white/[0.03] p-5 transition-colors duration-300 hover:bg-white/[0.05] sm:rounded-[24px] sm:p-6"
+                          className="glow-card feature-card reveal group h-full rounded-[2px] border border-white/10 bg-white/[0.03] p-5 transition-colors duration-300 hover:bg-white/[0.05] sm:rounded-[2px] sm:p-6"
                           style={{ "--d": `${(item.index % 3) * 70}ms` }}
                         >
                           <div className="flex items-center justify-between gap-3">

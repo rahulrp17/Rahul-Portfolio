@@ -123,7 +123,7 @@ export default function Hero({ onBookNow }) {
               </a>
             </div>
 
-            <dl className="mt-9 grid max-w-md grid-cols-3 divide-x divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] backdrop-blur-sm">
+            <dl className="mt-9 grid max-w-md grid-cols-3 divide-x divide-white/10 overflow-hidden rounded-[2px] border border-white/10 bg-white/[0.025] backdrop-blur-sm">
               <div className="flex flex-col-reverse px-4 py-3.5">
                 <dt className="mt-1.5 text-[8px] font-semibold uppercase tracking-[0.16em] text-white/35">
                   Projects
