@@ -113,7 +113,7 @@ export default function HeroPortrait() {
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#0b0807_0%,rgba(11,8,7,0.94)_34%,rgba(11,8,7,0.55)_58%,rgba(11,8,7,0.08)_82%,transparent_100%)]"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#0b0807_0%,rgba(11,8,7,0.94)_22%,rgba(11,8,7,0.55)_58%,rgba(11,8,7,0.08)_82%,transparent_100%)]"
               aria-hidden="true"
             />
             <div
