@@ -1,13 +1,20 @@
 {
-  "updatedAt": "2027-01-01T06:40:56.884Z",
+  "updatedAt": "2027-01-01T06:54:23.120Z",
   "stats": {
     "repos": 15,
-    "commits": 500,
+    "commits": 501,
     "languages": 4,
     "since": 2025,
     "lastPush": "Jan 2027"
   },
   "repos": [
+    {
+      "name": "Rahul-Portfolio",
+      "description": "Animated portfolio built with React, Vite, Tailwind CSS and Framer Motion.",
+      "language": "JavaScript",
+      "updated": "Jan 1, 2027",
+      "url": "https://github.com/rahulrp17/Rahul-Portfolio"
+    },
     {
       "name": "Authentication_System",
       "description": "Spring Boot + React authentication system with JWT cookies, email-verification and password-reset OTPs, BCrypt hashing and MySQL.",
@@ -28,13 +35,6 @@
       "language": "JavaScript",
       "updated": "Jan 1, 2027",
       "url": "https://github.com/rahulrp17/Authify"
-    },
-    {
-      "name": "GenZRides",
-      "description": "Vehicle rental landing experience with a bold, responsive layout.",
-      "language": "JavaScript",
-      "updated": "Jan 1, 2027",
-      "url": "https://github.com/rahulrp17/GenZRides"
     }
   ]
 }

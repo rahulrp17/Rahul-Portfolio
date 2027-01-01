@@ -1,5 +1,44 @@
 export const projects = [
   {
+    title: "Cinematic Portfolio",
+    category: "Frontend",
+    image: "/work/rahul-1.webp",
+    featured: true,
+    year: "2027",
+    description:
+      "A cinematic Next.js portfolio with a scroll-scrubbed 240-frame hero film, pinned horizontal project cinema and a draggable 3D developer ID card.",
+    tech: ["Next.js", "TypeScript", "GSAP", "Lenis", "Framer Motion", "Tailwind CSS"],
+    github: "https://github.com/rahulrp17/Cinematic-Portfolio",
+    demo: "https://rahul-uiux-dev.vercel.app",
+    features: [
+      "Scroll-scrubbed 240-frame hero film",
+      "Pinned horizontal project cinema",
+      "Draggable 3D developer ID card",
+      "OBSIDIAN design system",
+      "Lenis smooth scrolling",
+      "Reduced-motion fallbacks",
+    ],
+  },
+  {
+    title: "Scroll-Scrubbed Portfolio",
+    category: "Frontend",
+    image: "/work/rahul-2.webp",
+    year: "2027",
+    description:
+      "A single-page Next.js portfolio where a 240-frame character film is scrubbed by page scroll, with windowed frame decoding and GSAP chapter choreography.",
+    tech: ["Next.js", "TypeScript", "GSAP", "Canvas 2D", "Lenis", "Framer Motion"],
+    github: "https://github.com/rahulrp17/Rahul-Portfolio-2",
+    demo: "https://rahul-ui-dev.vercel.app",
+    features: [
+      "240-frame scroll-scrubbed character",
+      "1280 and 1920 frame tiers",
+      "Windowed decode cache",
+      "GSAP ScrollTrigger chapters",
+      "Lenis smooth scrolling",
+      "Loader and mobile menu motion",
+    ],
+  },
+  {
     title: "AureliaStay Hotel Booking",
     category: "Full Stack",
     image: "/work/aureliastay.webp",

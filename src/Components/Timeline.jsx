@@ -55,6 +55,22 @@ const TIMELINE = [
       "A cab booking product with live ride tracking, driver tools, customer dashboards and a full admin control panel.",
     stack: ["React", "Maps API", "Dashboard"],
   },
+  {
+    year: "2027",
+    title: "Cinematic Portfolio",
+    tag: "Frontend",
+    description:
+      "A cinematic Next.js portfolio with a scroll-scrubbed 240-frame hero film, pinned horizontal project cinema and a draggable 3D developer ID card.",
+    stack: ["Next.js", "GSAP", "TypeScript"],
+  },
+  {
+    year: "2027",
+    title: "Scroll-Scrubbed Portfolio",
+    tag: "Frontend",
+    description:
+      "A single-page portfolio where a 240-frame character film is scrubbed by page scroll, with windowed frame decoding and GSAP chapter choreography.",
+    stack: ["Next.js", "Canvas 2D", "Lenis"],
+  },
 ];
 
 /* Group entries by year so the timeline has clear milestones. */
