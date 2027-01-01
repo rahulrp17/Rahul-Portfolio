@@ -61,8 +61,36 @@ function App() {
       { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
     );
 
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    const tracked = new WeakSet();
+    const observe = (element) => {
+      if (element.classList.contains("in") || tracked.has(element)) return;
+      tracked.add(element);
+      observer.observe(element);
+    };
+    const observeTree = (node) => {
+      if (!(node instanceof Element)) return;
+      if (node.matches(".reveal")) observe(node);
+      node.querySelectorAll(".reveal").forEach(observe);
+    };
+
+    elements.forEach(observe);
+
+    /*
+     * Some sections mount `.reveal` nodes after the first render (for example
+     * GitHub swaps its snapshot repo cards for live ones). Watch for those so
+     * freshly added cards still animate in instead of staying hidden.
+     */
+    const mutations = new MutationObserver((records) => {
+      records.forEach((record) => {
+        record.addedNodes.forEach(observeTree);
+      });
+    });
+    mutations.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      mutations.disconnect();
+      observer.disconnect();
+    };
   }, [loading]);
 
   // Open Booking Modal

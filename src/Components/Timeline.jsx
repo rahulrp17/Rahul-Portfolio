@@ -68,10 +68,64 @@ const GROUPS = TIMELINE.reduce((groups, item, index) => {
 
 const TOTAL = TIMELINE.length;
 
+/*
+ * Road centerline drawn in a 160 x 700 lane. The path starts and ends on the
+ * lane center with a vertical tangent, so stacked segments join seamlessly no
+ * matter how tall each row becomes. It bulges right, passes through the node
+ * at 50%, then bulges left before returning to center.
+ */
+const ROAD_PATH =
+  "M 80 0 C 80 70 101 105 101 175 C 101 245 80 280 80 350 C 80 420 59 455 59 525 C 59 595 80 630 80 700";
+
+/* Alternate the direction of every road wave so the route snakes as it descends. */
+const ROAD_FLIP = (() => {
+  const map = new Map();
+  let row = 0;
+  GROUPS.forEach((group) => {
+    map.set(`year-${group.year}`, row % 2 === 1);
+    row += 1;
+    group.items.forEach((item) => {
+      map.set(`item-${item.index}`, row % 2 === 1);
+      row += 1;
+    });
+  });
+  map.set("finish", row % 2 === 1);
+  return map;
+})();
+
+function RoadSegment({ flipped }) {
+  return (
+    <div className="timeline-road" aria-hidden="true">
+      {/* Glow sits in a lower stacking layer than every asphalt surface, so
+          one row's halo never tints the neighbouring row's road. */}
+      <svg
+        className={`timeline-road-glow${flipped ? " is-flipped" : ""}`}
+        viewBox="0 0 160 700"
+        preserveAspectRatio="none"
+        focusable="false"
+      >
+        <path d={ROAD_PATH} />
+      </svg>
+      <svg
+        className={`timeline-road-svg${flipped ? " is-flipped" : ""}`}
+        viewBox="0 0 160 700"
+        preserveAspectRatio="none"
+        focusable="false"
+      >
+        <path className="road-edge" d={ROAD_PATH} />
+        <path className="road-surface" d={ROAD_PATH} />
+        <path className="road-sheen" d={ROAD_PATH} />
+        <path className="road-dash" d={ROAD_PATH} />
+      </svg>
+    </div>
+  );
+}
+
 export default function Timeline() {
   return (
     <section
       id="journey"
+      aria-labelledby="journey-title"
       className="relative overflow-hidden border-t border-white/5 bg-[#0b0706] py-20 md:py-28 lg:py-32"
     >
       <div
@@ -89,7 +143,10 @@ export default function Timeline() {
             <p className="flex items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.3em] text-flame">
               <span className="h-px w-8 bg-flame" /> 03 / Journey
             </p>
-            <h2 className="section-title mt-5 font-display uppercase leading-[0.88] tracking-tight">
+            <h2
+              id="journey-title"
+              className="section-title mt-5 font-display uppercase leading-[0.88] tracking-tight"
+            >
               The road
               <br />
               <span className="text-stroke">so far</span>
@@ -99,141 +156,131 @@ export default function Timeline() {
             className="reveal max-w-sm text-sm leading-relaxed text-white/50 lg:justify-self-end lg:pb-2"
             style={{ "--d": "120ms" }}
           >
-            A short history of what I have built and what each project taught me. Every entry
-            shipped, not just started.
+            A winding route through the projects I have shipped, from first experiments to
+            full-stack products. Every stop along the way taught me something new.
           </p>
         </div>
 
-        <div className="relative mx-auto mt-12 sm:mt-16 lg:max-w-6xl">
-          {/* Continuous spine */}
-          <div
-            className="absolute bottom-2 left-[18px] top-2 w-px bg-gradient-to-b from-flame/70 via-white/20 to-white/5 lg:left-1/2 lg:-translate-x-1/2"
-            aria-hidden="true"
-          />
+        <div className="timeline-flow relative mx-auto mt-12 max-w-6xl sm:mt-14 lg:mt-16">
+          <span className="timeline-fade timeline-fade-top" aria-hidden="true" />
+          <span className="timeline-fade timeline-fade-bottom" aria-hidden="true" />
 
-          {GROUPS.map((group, groupIndex) => (
-            <div
-              key={group.year}
-              className={`relative ${groupIndex > 0 ? "pt-6 lg:pt-10" : ""}`}
-            >
-              {/* Year milestone */}
-              <div className="relative z-10 flex items-center gap-4 pb-5 pl-11 sm:pl-14 lg:justify-center lg:pb-7 lg:pl-0">
-                <span
-                  className="hidden h-px w-16 bg-gradient-to-r from-transparent to-white/20 lg:block"
-                  aria-hidden="true"
-                />
-                <span className="shrink-0 rounded-full border border-white/12 bg-[#0b0706] px-4 py-1.5 font-display text-[11px] uppercase tracking-[0.3em] text-white/60 shadow-[0_0_30px_rgba(0,0,0,0.55)]">
-                  {group.year}
-                </span>
-                <span
-                  className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent lg:hidden"
-                  aria-hidden="true"
-                />
-                <span
-                  className="hidden h-px w-16 bg-gradient-to-l from-transparent to-white/20 lg:block"
-                  aria-hidden="true"
-                />
-              </div>
+          {GROUPS.map((group, groupIndex) => {
+            const yearFlip = ROAD_FLIP.get(`year-${group.year}`);
 
-              <ol className="space-y-5 lg:space-y-6">
-                {group.items.map((item) => {
-                  const isLeft = item.index % 2 === 0;
-                  const isLatest = item.index === TOTAL - 1;
-
-                  return (
-                    <li
-                      key={item.title}
-                      className="relative pl-11 sm:pl-14 lg:grid lg:grid-cols-2 lg:gap-x-16 lg:pl-0"
+            return (
+              <section
+                key={group.year}
+                aria-labelledby={`timeline-year-${group.year}`}
+                className="timeline-chapter"
+              >
+                {/* Year signpost spanning the road */}
+                <div className={`timeline-row timeline-year${yearFlip ? " is-flipped" : ""}`}>
+                  <RoadSegment flipped={yearFlip} />
+                  <span className="timeline-node timeline-node--year" aria-hidden="true">
+                    <span className="timeline-node-core" />
+                  </span>
+                  <div className="timeline-year-wrap">
+                    <span className="timeline-spur" aria-hidden="true" />
+                    <h3
+                      id={`timeline-year-${group.year}`}
+                      className="timeline-year-sign reveal"
                     >
-                      {/* Node */}
-                      <span
-                        className="absolute left-[18px] top-5 z-10 grid h-[18px] w-[18px] -translate-x-1/2 place-items-center rounded-full border border-flame/50 bg-[#0b0706] shadow-[0_0_0_4px_rgba(253,38,1,0.06)] lg:left-1/2 lg:top-6"
-                        aria-hidden="true"
-                      >
-                        <span
-                          className={`h-1.5 w-1.5 rounded-full bg-flame ${
-                            isLatest
-                              ? "animate-pulse shadow-[0_0_16px_rgba(253,38,1,1)]"
-                              : "shadow-[0_0_10px_rgba(253,38,1,0.75)]"
-                          }`}
-                        />
+                      <span className="timeline-year-dot" aria-hidden="true" />
+                      {group.year}
+                      <span className="timeline-year-caption" aria-hidden="true">
+                        Chapter {String(groupIndex + 1).padStart(2, "0")}
                       </span>
+                    </h3>
+                  </div>
+                </div>
 
-                      <div
-                        className={`relative ${
-                          isLeft
-                            ? "lg:col-start-1 lg:row-start-1"
-                            : "lg:col-start-2 lg:row-start-1"
-                        }`}
-                      >
-                        {/* Connector from card to spine */}
+                <ol className="timeline-list">
+                  {group.items.map((item) => {
+                    const isLeft = item.index % 2 === 0;
+                    const isLatest = item.index === TOTAL - 1;
+                    const flip = ROAD_FLIP.get(`item-${item.index}`);
+
+                    return (
+                      <li key={item.title} className="timeline-row timeline-stop">
+                        <RoadSegment flipped={flip} />
+
                         <span
-                          className={`absolute top-[33px] hidden h-px w-6 lg:block ${
-                            isLeft
-                              ? "right-0 translate-x-full bg-gradient-to-r from-white/25 to-flame/50"
-                              : "left-0 -translate-x-full bg-gradient-to-l from-white/25 to-flame/50"
-                          }`}
+                          className={`timeline-node${isLatest ? " is-latest" : ""}`}
                           aria-hidden="true"
-                        />
-
-                        <article
-                          className="glow-card feature-card reveal group h-full rounded-[2px] border border-white/10 bg-white/[0.03] p-5 transition-colors duration-300 hover:bg-white/[0.05] sm:rounded-[2px] sm:p-6"
-                          style={{ "--d": `${(item.index % 3) * 70}ms` }}
                         >
-                          <div className="flex items-center justify-between gap-3">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-white/45">
-                                {item.tag}
-                              </span>
-                              {isLatest && (
-                                <span className="inline-flex items-center gap-1.5 rounded-full border border-flame/30 bg-flame/10 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-flame">
-                                  <span className="h-1 w-1 rounded-full bg-flame" />
-                                  Latest
+                          <span className="timeline-node-core" />
+                        </span>
+
+                        <div
+                          className={`timeline-card-wrap ${isLeft ? "is-left" : "is-right"}`}
+                        >
+                          <span className="timeline-spur" aria-hidden="true" />
+
+                          <article
+                            className="timeline-card glow-card feature-card reveal group h-full rounded-[2px] border border-white/10 bg-white/[0.03] p-5 sm:p-6"
+                            style={{ "--d": `${(item.index % 3) * 80}ms` }}
+                          >
+                            <div className="timeline-card-head flex items-center justify-between gap-3">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-white/45">
+                                  {item.tag}
                                 </span>
-                              )}
-                            </div>
-                            <span className="shrink-0 font-display text-[11px] tracking-[0.2em] text-white/20">
-                              {String(item.index + 1).padStart(2, "0")}
-                            </span>
-                          </div>
-
-                          <h3 className="mt-4 font-display text-[clamp(1.3rem,2.2vw,1.7rem)] uppercase leading-[1.02] text-white/85 transition-colors duration-300 group-hover:text-white">
-                            {item.title}
-                          </h3>
-                          <p className="mt-2.5 text-[13px] leading-relaxed text-white/50">
-                            {item.description}
-                          </p>
-
-                          <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/10 pt-4">
-                            {item.stack.map((tech) => (
-                              <span
-                                key={tech}
-                                className="rounded-full border border-white/10 px-2.5 py-1 text-[7.5px] font-semibold uppercase tracking-[0.14em] text-white/40"
-                              >
-                                {tech}
+                                {isLatest && (
+                                  <span className="inline-flex items-center gap-1.5 rounded-full border border-flame/30 bg-flame/10 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-flame">
+                                    <span className="h-1 w-1 rounded-full bg-flame" />
+                                    Latest
+                                  </span>
+                                )}
+                              </div>
+                              <span className="timeline-stop-index shrink-0 font-display text-[10px] uppercase tracking-[0.22em] text-white/25">
+                                Stop {String(item.index + 1).padStart(2, "0")}
                               </span>
-                            ))}
-                          </div>
-                        </article>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          ))}
+                            </div>
 
-          {/* End cap */}
-          <div
-            className="relative z-10 mt-7 flex items-center pl-11 sm:pl-14 lg:mt-8 lg:justify-center lg:pl-0"
-            aria-hidden="true"
-          >
-            <span className="absolute left-[18px] top-1/2 grid h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-[#0b0706] lg:hidden">
-              <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
+                            <h4 className="mt-4 font-display text-[clamp(1.35rem,2.2vw,1.7rem)] uppercase leading-[1.02] text-white/90 transition-colors duration-300 group-hover:text-white">
+                              {item.title}
+                            </h4>
+                            <p className="mt-2.5 text-[13px] leading-relaxed text-white/50">
+                              {item.description}
+                            </p>
+
+                            <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/10 pt-4">
+                              {item.stack.map((tech) => (
+                                <span
+                                  key={tech}
+                                  className="rounded-full border border-white/10 px-2.5 py-1 text-[7.5px] font-semibold uppercase tracking-[0.14em] text-white/40"
+                                >
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          </article>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+            );
+          })}
+
+          {/* End of the route */}
+          <div className="timeline-row timeline-finish">
+            <RoadSegment flipped={ROAD_FLIP.get("finish")} />
+            <span className="timeline-node timeline-node--finish" aria-hidden="true">
+              <span className="timeline-node-core" />
             </span>
-            <span className="rounded-full border border-white/10 bg-[#0b0706] px-3.5 py-1.5 text-[8px] font-semibold uppercase tracking-[0.22em] text-white/35">
-              Still shipping
-            </span>
+            <div className="timeline-year-wrap timeline-finish-wrap">
+              <span className="timeline-spur" aria-hidden="true" />
+              <span className="timeline-finish-sign reveal">
+                <span className="timeline-finish-flag" aria-hidden="true" />
+                Still shipping
+                <span className="timeline-finish-arrow" aria-hidden="true">
+                  &rarr;
+                </span>
+              </span>
+            </div>
           </div>
         </div>
       </div>

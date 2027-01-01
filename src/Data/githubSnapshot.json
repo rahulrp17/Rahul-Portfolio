@@ -1,40 +1,40 @@
 {
-  "updatedAt": "2026-12-12T03:54:39.122Z",
+  "updatedAt": "2027-01-01T06:40:56.884Z",
   "stats": {
-    "repos": 13,
-    "commits": 472,
+    "repos": 15,
+    "commits": 500,
     "languages": 4,
     "since": 2025,
-    "lastPush": "Dec 2026"
+    "lastPush": "Jan 2027"
   },
   "repos": [
     {
-      "name": "Rahul-Portfolio",
-      "description": "Animated portfolio built with React, Vite, Tailwind CSS and Framer Motion.",
+      "name": "Authentication_System",
+      "description": "Spring Boot + React authentication system with JWT cookies, email-verification and password-reset OTPs, BCrypt hashing and MySQL.",
+      "language": "Java",
+      "updated": "Jan 1, 2027",
+      "url": "https://github.com/rahulrp17/Authentication_System"
+    },
+    {
+      "name": "User-Management",
+      "description": "CRUD user management app with a Node, Express and MongoDB backend.",
       "language": "JavaScript",
-      "updated": "Dec 7, 2026",
-      "url": "https://github.com/rahulrp17/Rahul-Portfolio"
+      "updated": "Jan 1, 2027",
+      "url": "https://github.com/rahulrp17/User-Management"
+    },
+    {
+      "name": "Authify",
+      "description": "Authentication system with secure signup, login and session handling.",
+      "language": "JavaScript",
+      "updated": "Jan 1, 2027",
+      "url": "https://github.com/rahulrp17/Authify"
     },
     {
       "name": "GenZRides",
       "description": "Vehicle rental landing experience with a bold, responsive layout.",
-      "language": "HTML",
-      "updated": "Dec 5, 2026",
+      "language": "JavaScript",
+      "updated": "Jan 1, 2027",
       "url": "https://github.com/rahulrp17/GenZRides"
-    },
-    {
-      "name": "ThreeJs-Portfolio",
-      "description": "3D portfolio experiment built with Three.js.",
-      "language": "JavaScript",
-      "updated": "Dec 4, 2026",
-      "url": "https://github.com/rahulrp17/ThreeJs-Portfolio"
-    },
-    {
-      "name": "Food-Delivery",
-      "description": "Responsive food delivery experience with a clean ordering flow and a modern UI.",
-      "language": "JavaScript",
-      "updated": "Nov 27, 2026",
-      "url": "https://github.com/rahulrp17/Food-Delivery"
     }
   ]
 }
