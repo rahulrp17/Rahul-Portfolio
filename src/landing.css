@@ -416,80 +416,43 @@
   padding: 14px 0;
 }
 
-/* The asphalt ribbon, stretched to the height of every row and joined
-   vertically at the SVG's center line so rows form one continuous road. */
-.timeline-road {
+/* Invisible lane-sized probe measured by the road builder. */
+.timeline-road-probe {
   position: absolute;
-  /* Overlap rows by a hair so adjacent SVG segments join without a seam. */
-  top: -2px;
-  bottom: -2px;
-  /* No transform here — keeping this box untransformed lets the glow and
-     asphalt SVGs stack against the timeline container instead of each other. */
+  top: 0;
   left: calc(50% - var(--timeline-lane) / 2);
   width: var(--timeline-lane);
+  height: 100%;
+  visibility: hidden;
   pointer-events: none;
 }
 
-.timeline-road-glow,
-.timeline-road-svg {
+/* One continuous two-lane road drawn across the whole flow. */
+.timeline-road-layer {
   position: absolute;
   inset: 0;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
+  pointer-events: none;
 }
 
-.timeline-road-glow {
-  z-index: 0;
-  filter: blur(10px);
-  opacity: 0.55;
+.tl-road-glow {
+  filter: blur(14px);
 }
 
-.timeline-road-glow path {
-  fill: none;
-  stroke: #fd2601;
-  stroke-width: 98;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.55;
-}
-
-.timeline-road-svg {
-  z-index: 1;
-}
-
-.timeline-road-glow.is-flipped,
-.timeline-road-svg.is-flipped {
-  transform: scaleX(-1);
-}
-
-.road-edge {
-  fill: none;
-  stroke: #3d2820;
-  stroke-width: 74;
-  stroke-linecap: butt;
-}
-
-.road-surface {
-  fill: none;
-  stroke: #17100d;
-  stroke-width: 66;
-  stroke-linecap: butt;
-}
-
-.road-sheen {
-  fill: none;
-  stroke: rgba(255, 247, 242, 0.05);
-  stroke-width: 40;
-}
-
-.road-dash {
-  fill: none;
-  stroke: rgba(255, 247, 242, 0.55);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 14 20;
+/* Moving car that follows the full route: above the asphalt, below markers/cards. */
+.timeline-car-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
 
 /* Fade just the open ends of the road into the section background. */
@@ -526,7 +489,7 @@
   border: 2px solid rgba(255, 247, 242, 0.78);
   border-radius: 999px;
   background: #0b0706;
-  transform: translate(-50%, -50%);
+  transform: translate(calc(-50% + var(--road-shift, 0px)), -50%);
   box-shadow:
     0 0 0 6px rgba(11, 7, 6, 0.92),
     0 0 22px rgba(253, 38, 1, 0.4);
@@ -660,15 +623,16 @@
 
 .timeline-card-wrap.is-left .timeline-spur,
 .timeline-year-wrap .timeline-spur {
-  right: calc(var(--timeline-lane) / -2);
-  width: calc(var(--timeline-lane) / 2 + var(--timeline-gap));
+  right: calc(var(--timeline-lane) / -2 - var(--road-shift, 0px));
+  width: calc(var(--timeline-lane) / 2 + var(--timeline-gap) + var(--road-shift, 0px));
+  background: linear-gradient(90deg, rgba(255, 247, 242, 0.08), rgba(253, 38, 1, 0.55));
 }
 
 .timeline-card-wrap.is-right .timeline-spur,
 .timeline-finish-wrap .timeline-spur {
   right: auto;
-  left: calc(var(--timeline-lane) / -2);
-  width: calc(var(--timeline-lane) / 2 + var(--timeline-gap));
+  left: calc(var(--timeline-lane) / -2 + var(--road-shift, 0px));
+  width: calc(var(--timeline-lane) / 2 + var(--timeline-gap) - var(--road-shift, 0px));
   background: linear-gradient(270deg, rgba(255, 247, 242, 0.08), rgba(253, 38, 1, 0.55));
 }
 
@@ -782,9 +746,15 @@
     grid-template-columns: var(--m-road) minmax(0, 1fr);
   }
 
-  .timeline-road {
+  .timeline-road-probe {
     left: 0;
     width: var(--m-road);
+  }
+
+  .timeline-fade {
+    left: 0;
+    width: calc(var(--m-road) + 30px);
+    transform: none;
   }
 
   .timeline-node {
@@ -808,8 +778,8 @@
   .timeline-year-wrap .timeline-spur,
   .timeline-finish-wrap .timeline-spur {
     right: auto;
-    left: calc(var(--m-road-half) * -1);
-    width: calc(var(--m-road-half) + var(--m-card-pad));
+    left: calc(var(--m-road-half) * -1 + var(--road-shift, 0px));
+    width: calc(var(--m-road-half) + var(--m-card-pad) - var(--road-shift, 0px));
     background: linear-gradient(90deg, rgba(253, 38, 1, 0.55), rgba(255, 247, 242, 0.08));
   }
 

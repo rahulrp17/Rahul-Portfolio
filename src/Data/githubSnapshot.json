@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2027-01-02T04:20:35.084Z",
+  "updatedAt": "2027-01-02T04:43:21.703Z",
   "stats": {
     "repos": 16,
-    "commits": 506,
+    "commits": 507,
     "languages": 4,
     "since": 2025,
     "lastPush": "Jan 2027"
   },
   "repos": [
     {
+      "name": "Rahul-Portfolio",
+      "description": "Animated portfolio built with React, Vite, Tailwind CSS and Framer Motion.",
+      "language": "JavaScript",
+      "updated": "Jan 2, 2027",
+      "url": "https://github.com/rahulrp17/Rahul-Portfolio"
+    },
+    {
       "name": "Rahul-Web-Dev-Portfolio",
       "description": "Personal portfolio of Rahul R, MERN stack developer. Built with React, TypeScript, Vite, Tailwind CSS, Three.js and GSAP - featuring a 3D glass hero, interactive project grid and fast project previews.",
       "language": "TypeScript",
       "updated": "Jan 2, 2027",
       "url": "https://github.com/rahulrp17/Rahul-Web-Dev-Portfolio"
-    },
-    {
-      "name": "Rahul-Portfolio",
-      "description": "Animated portfolio built with React, Vite, Tailwind CSS and Framer Motion.",
-      "language": "JavaScript",
-      "updated": "Jan 1, 2027",
-      "url": "https://github.com/rahulrp17/Rahul-Portfolio"
     },
     {
       "name": "Authentication_System",
