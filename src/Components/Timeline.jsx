@@ -154,10 +154,20 @@ export default function Timeline() {
     let totalLength = 0;
     let carScale = 1;
     let samples = [];
+    let stops = [];
+    let activeCard = null;
     let rafId = 0;
     let isVisible = false;
     let isRunning = false;
     let lastTargetY = Number.NaN;
+
+    /* Only the stop card the car is currently at gets the glow treatment. */
+    const setActiveCard = (card) => {
+      if (card === activeCard) return;
+      if (activeCard) activeCard.classList.remove("is-car-active");
+      activeCard = card || null;
+      if (activeCard) activeCard.classList.add("is-car-active");
+    };
 
     const placeCar = (distance) => {
       if (!totalLength) return;
@@ -211,6 +221,11 @@ export default function Timeline() {
       if (Math.abs(targetY - lastTargetY) < 0.05) return;
       lastTargetY = targetY;
       placeCar(lengthForY(targetY));
+
+      const stop = stops.find(
+        (entry) => Math.abs(targetY - entry.centerY) <= entry.halfHeight
+      );
+      setActiveCard(stop ? stop.card : null);
     };
 
     const buildScene = () => {
@@ -229,13 +244,21 @@ export default function Timeline() {
       // Knots: the road starts and ends centred, and passes through each row
       // centre at its swinging offset so every marker rests on the asphalt.
       const knots = [{ y: 0, x: 0 }];
+      const nextStops = [];
       rows.forEach((row, index) => {
         const rect = row.getBoundingClientRect();
         const centerY = rect.top - flowRect.top + rect.height / 2;
         const shift = amplitude * swingForRow(index, rows.length);
         knots.push({ y: centerY, x: shift });
         row.style.setProperty("--road-shift", `${shift.toFixed(2)}px`);
+
+        if (row.classList.contains("timeline-stop")) {
+          const card = row.querySelector(".timeline-card");
+          if (card) nextStops.push({ card, centerY, halfHeight: rect.height / 2 });
+        }
       });
+      stops = nextStops;
+      setActiveCard(null);
       knots.push({ y: height, x: 0 });
 
       // Catmull-Rom style tangents with flat ends keep the road vertical where
@@ -404,8 +427,10 @@ export default function Timeline() {
     const onReduceMotionChange = () => {
       lastTargetY = Number.NaN;
       syncPlayback();
-      if (reduceMotion.matches) placeCar(STATIC_PROGRESS * totalLength);
-      else if (!isRunning) updateFromScroll();
+      if (reduceMotion.matches) {
+        setActiveCard(null);
+        placeCar(STATIC_PROGRESS * totalLength);
+      } else if (!isRunning) updateFromScroll();
     };
 
     const refresh = () => {

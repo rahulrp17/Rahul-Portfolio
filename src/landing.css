@@ -642,6 +642,93 @@
   width: 100%;
   max-width: 460px;
   height: auto;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease,
+    background-color 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+/* Warm bloom and rim light layers, shared by the active (car-at-stop) card
+   and the hover/focus state — hidden on idle cards. */
+.timeline-card::before {
+  right: -3.5rem;
+  top: -4.5rem;
+  width: 17rem;
+  height: 17rem;
+  background: radial-gradient(circle, rgba(253, 38, 1, 0.62), rgba(243, 126, 28, 0.22) 42%, transparent 70%);
+  filter: blur(32px);
+  z-index: 0;
+  transition: opacity 0.5s ease;
+}
+
+.timeline-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(253, 38, 1, 0.92) 28%,
+    rgba(243, 126, 28, 0.7) 68%,
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.4s ease;
+}
+
+.timeline-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Only the stop the car has reached lights up: flame border, halo, bloom. */
+.timeline-card.is-car-active {
+  border-color: rgba(253, 38, 1, 0.56);
+  background:
+    radial-gradient(125% 100% at 100% 0%, rgba(253, 38, 1, 0.17), transparent 56%),
+    linear-gradient(155deg, rgba(255, 247, 242, 0.06), rgba(255, 247, 242, 0.018) 58%),
+    #100907;
+  box-shadow:
+    0 0 0 1px rgba(253, 38, 1, 0.16),
+    0 0 32px -12px rgba(253, 38, 1, 0.66),
+    0 26px 68px -32px rgba(253, 38, 1, 0.72),
+    inset 0 1px 0 rgba(255, 247, 242, 0.08);
+}
+
+.timeline-card.is-car-active::before {
+  opacity: 0.62;
+}
+
+.timeline-card.is-car-active::after {
+  opacity: 0.8;
+}
+
+.timeline-card:hover,
+.timeline-card:focus-within {
+  border-color: rgba(253, 38, 1, 0.64);
+  background:
+    radial-gradient(125% 100% at 100% 0%, rgba(253, 38, 1, 0.19), transparent 56%),
+    linear-gradient(155deg, rgba(255, 247, 242, 0.065), rgba(255, 247, 242, 0.02) 58%),
+    #100907;
+  box-shadow:
+    0 0 0 1px rgba(253, 38, 1, 0.24),
+    0 0 42px -8px rgba(253, 38, 1, 0.55),
+    0 30px 84px -28px rgba(253, 38, 1, 0.8),
+    inset 0 1px 0 rgba(255, 247, 242, 0.12);
+}
+
+.timeline-card:hover::before,
+.timeline-card:focus-within::before {
+  opacity: 1;
+}
+
+.timeline-card:hover::after,
+.timeline-card:focus-within::after {
+  opacity: 1;
 }
 
 /* Year signpost */
