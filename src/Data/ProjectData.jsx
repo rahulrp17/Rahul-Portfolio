@@ -1,5 +1,25 @@
 export const projects = [
   {
+    title: "3D Shard Portfolio",
+    category: "Frontend",
+    image: "/work/rahul-3.webp",
+    featured: true,
+    year: "2027",
+    description:
+      "A red-and-black developer portfolio with an interactive Three.js shard hero, a 3D project grid on desktop and fast rotating-screenshot project previews.",
+    tech: ["React", "TypeScript", "Three.js", "Vite", "GSAP", "Tailwind CSS"],
+    github: "https://github.com/rahulrp17/Rahul-Web-Dev-Portfolio",
+    demo: "https://rahul-web-dev.vercel.app",
+    features: [
+      "Three.js shard hero background",
+      "Interactive 3D project grid",
+      "Rotating screenshot previews",
+      "Keyboard-navigable case previews",
+      "Downloadable PDF resume",
+      "Reduced-motion safe animations",
+    ],
+  },
+  {
     title: "Cinematic Portfolio",
     category: "Frontend",
     image: "/work/rahul-1.webp",
